@@ -1,0 +1,4 @@
+  4 distinct stars     72 model rows  median 0.342 ms
+ 25 distinct stars    450 model rows  median 0.370 ms
+100 distinct stars   1800 model rows  median 0.474 ms
+250 distinct stars   4500 model rows  median 0.523 ms

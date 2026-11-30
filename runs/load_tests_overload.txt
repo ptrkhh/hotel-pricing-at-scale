@@ -1,0 +1,76 @@
+# Overload re-runs against final code (ClientDisconnect no longer counted as error)
+# started: 2026-09-06T17:26:03+07:00
+
+### rebuilt_w1_r800b: workers=1 clients=4 target=800 req/s duration=300s
+Open-loop: target 800.0 req/s for 300s (240000 arrivals)  Items/request: 250  Distinct stars: 4  Caller deadline: 30 ms
+Wall time: 300.32s  Arrival rate achieved: 799.15 req/s
+Served by model: 55639 (23.18%)  Local fallback: 184361 (76.82%)
+Local fallback reasons: {"client_lag": 67313, "timeout": 117048}
+E2E from scheduled arrival (ms), p50: 93.5  p95: 486.5  p99: 926.2  max: 3331.3
+Client scheduling lag (ms), p50: 23.6  p95: 50.6  p99: 80.5  max: 264.3
+Server CPU: 162.8 s over 303.4 s wall (0.54 cores of 6)
+  pricing_request_seconds_sum 759.808766800008
+  pricing_request_seconds_bucket{le="0.001"} 997.0
+  pricing_request_seconds_bucket{le="0.002"} 3164.0
+  pricing_request_seconds_bucket{le="0.005"} 6732.0
+  pricing_request_seconds_bucket{le="0.01"} 22669.0
+  pricing_request_seconds_bucket{le="0.02"} 51445.0
+  pricing_request_seconds_bucket{le="0.04"} 59025.0
+  pricing_request_seconds_bucket{le="0.08"} 59298.0
+  pricing_request_seconds_bucket{le="0.16"} 59334.0
+  pricing_request_seconds_bucket{le="0.32"} 59343.0
+  pricing_request_seconds_bucket{le="1.0"} 59343.0
+  pricing_request_seconds_bucket{le="+Inf"} 59343.0
+  pricing_request_seconds_count 59343.0
+  pricing_requests_total{outcome="ok"} 59335.0
+  pricing_requests_total{outcome="client_disconnect"} 8.0
+
+### rebuilt_w4_r800b: workers=4 clients=4 target=800 req/s duration=300s
+Open-loop: target 800.0 req/s for 300s (240000 arrivals)  Items/request: 250  Distinct stars: 4  Caller deadline: 30 ms
+Wall time: 300.23s  Arrival rate achieved: 799.40 req/s
+Served by model: 57884 (24.12%)  Local fallback: 182116 (75.88%)
+Local fallback reasons: {"client_lag": 61165, "timeout": 120951}
+E2E from scheduled arrival (ms), p50: 98.4  p95: 459.7  p99: 847.0  max: 3917.6
+Client scheduling lag (ms), p50: 22.9  p95: 48.3  p99: 92.5  max: 375.6
+Server CPU: 213.0 s over 301.6 s wall (0.71 cores of 6)
+  pricing_request_seconds_sum 790.4253729771735
+  pricing_request_seconds_bucket{le="0.001"} 34.0
+  pricing_request_seconds_bucket{le="0.002"} 526.0
+  pricing_request_seconds_bucket{le="0.005"} 3248.0
+  pricing_request_seconds_bucket{le="0.01"} 20956.0
+  pricing_request_seconds_bucket{le="0.02"} 51989.0
+  pricing_request_seconds_bucket{le="0.04"} 59359.0
+  pricing_request_seconds_bucket{le="0.08"} 59573.0
+  pricing_request_seconds_bucket{le="0.16"} 59623.0
+  pricing_request_seconds_bucket{le="0.32"} 59637.0
+  pricing_request_seconds_bucket{le="1.0"} 59637.0
+  pricing_request_seconds_bucket{le="+Inf"} 59637.0
+  pricing_request_seconds_count 59637.0
+  pricing_requests_total{outcome="ok"} 59635.0
+  pricing_requests_total{outcome="client_disconnect"} 2.0
+
+### rebuilt_w4_r1100b: workers=4 clients=5 target=1100 req/s duration=300s
+Open-loop: target 1100.0 req/s for 300s (330000 arrivals)  Items/request: 250  Distinct stars: 4  Caller deadline: 30 ms
+Wall time: 300.34s  Arrival rate achieved: 1098.75 req/s
+Served by model: 51728 (15.68%)  Local fallback: 278272 (84.32%)
+Local fallback reasons: {"client_lag": 107545, "timeout": 170727}
+E2E from scheduled arrival (ms), p50: 83.5  p95: 453.7  p99: 910.1  max: 3175.6
+Client scheduling lag (ms), p50: 25.5  p95: 52.4  p99: 74.0  max: 280.7
+Server CPU: 210.5 s over 302.5 s wall (0.70 cores of 6)
+  pricing_requests_total{outcome="ok"} 53828.0
+  pricing_requests_total{outcome="client_disconnect"} 12.0
+  pricing_request_seconds_sum 832.4683228599897
+  pricing_request_seconds_bucket{le="0.001"} 41.0
+  pricing_request_seconds_bucket{le="0.002"} 492.0
+  pricing_request_seconds_bucket{le="0.005"} 2452.0
+  pricing_request_seconds_bucket{le="0.01"} 13960.0
+  pricing_request_seconds_bucket{le="0.02"} 39980.0
+  pricing_request_seconds_bucket{le="0.04"} 53529.0
+  pricing_request_seconds_bucket{le="0.08"} 53812.0
+  pricing_request_seconds_bucket{le="0.16"} 53837.0
+  pricing_request_seconds_bucket{le="0.32"} 53840.0
+  pricing_request_seconds_bucket{le="1.0"} 53840.0
+  pricing_request_seconds_bucket{le="+Inf"} 53840.0
+  pricing_request_seconds_count 53840.0
+
+# finished: 2026-09-06T17:42:06+07:00

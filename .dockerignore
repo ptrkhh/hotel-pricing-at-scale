@@ -1,0 +1,5 @@
+# Upload trimming only. The Dockerfile COPYs an explicit file list, so nothing here
+# can change the image -- these two are just the ~500 MB the daemon would otherwise
+# have to read. Listing the dev files as well would be decoration.
+.git
+.venv

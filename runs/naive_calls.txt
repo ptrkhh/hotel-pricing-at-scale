@@ -1,0 +1,9 @@
+Environment: Python 3.13.11, Linux 6.18.33.2-microsoft-standard-WSL2 aarch64, 6 CPUs
+Command: .venv/bin/python - (joblib/scikit-learn microbenchmark)
+Warning filter: X does not have valid feature names suppressed for timing only
+
+joblib.load (warm)        2.061 ms
+one-row transform+proba   0.247 ms  -> x4500 = 1.11 s
+batched 72-row call       0.220 ms
+one request model calls   4500
+warning lines per request 4500

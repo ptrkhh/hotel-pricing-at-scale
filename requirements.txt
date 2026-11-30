@@ -1,0 +1,25 @@
+# These three are PINNED to the versions used to serialize pricing_model.pkl.
+# Loading a joblib/scikit-learn artifact under a different major/minor version
+# can raise an InconsistentVersionWarning or fail outright, so keep these fixed.
+joblib==1.5.3
+scikit-learn==1.9.0
+numpy==2.5.1
+
+# Serving. Plain uvicorn, not uvicorn[standard]: every number in RESULTS.md was
+# measured on the pure-Python asyncio/h11 stack. uvloop and httptools would very
+# likely help request I/O, but claiming them here would claim an untested build.
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.5
+prometheus-client==0.26.0
+
+# Benchmark client, both modes, and fastapi's TestClient.
+httpx==0.28.1
+
+# Test and analysis only, not needed to serve traffic.
+# flask stays because the unmodified naive service is the equivalence oracle.
+# scipy is already installed as a scikit-learn dependency; pinned here because
+# optimizer_compare.py imports it directly, and undeclared direct imports rot.
+flask==3.1.3
+pytest==9.1.1
+scipy==1.18.1

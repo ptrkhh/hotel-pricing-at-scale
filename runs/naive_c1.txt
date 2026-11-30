@@ -1,0 +1,4 @@
+Requests: 20  Concurrency: 1  Items/request: 250
+Wall time: 101.79s  Throughput: 0.20 req/s
+Errors: 0
+Latency (ms), p50: 4597.9  p95: 12907.7  p99: 12907.7  max: 12907.7
